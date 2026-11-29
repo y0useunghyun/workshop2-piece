@@ -684,8 +684,8 @@ const PIECES = [
   "tone": {
    "L": 54
   },
-  "rot": 0,
-  "ar": 1.219,
+  "rot": 90,
+  "ar": 0.82,
   "fill": 0.47
  },
  {
@@ -945,8 +945,8 @@ const PIECES = [
    "L": 70
   },
   "rot": 0,
-  "ar": 2.286,
-  "fill": 0.237
+  "ar": 1.211,
+  "fill": 0.51
  },
  {
   "id": "11-24/shoes_harin",
