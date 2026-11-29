@@ -554,9 +554,9 @@ const PIECES = [
   "tone": {
    "L": 6
   },
-  "rot": 0,
-  "ar": 0.345,
-  "fill": 0.285
+  "rot": 270,
+  "ar": 2.895,
+  "fill": 0.6
  },
  {
   "id": "11-18/shoes_seunghyun",
