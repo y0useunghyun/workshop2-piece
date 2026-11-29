@@ -507,6 +507,19 @@ const PIECES = [
   "fill": 0.753
  },
  {
+  "id": "11-17/item_harin",
+  "src": "pieces/11-17/item_harin.webp",
+  "part": "아이템",
+  "day": "11-17",
+  "person": "하린",
+  "tone": {
+   "L": 23
+  },
+  "rot": 0,
+  "ar": 0.696,
+  "fill": 0.574
+ },
+ {
   "id": "11-18/bottom_seobin",
   "src": "pieces/11-18/bottom_seobin.webp",
   "part": "하의",
@@ -754,6 +767,19 @@ const PIECES = [
   "fill": 0.637
  },
  {
+  "id": "11-21/top_harin",
+  "src": "pieces/11-21/top_harin.webp",
+  "part": "상의",
+  "day": "11-21",
+  "person": "하린",
+  "tone": {
+   "L": 54
+  },
+  "rot": 0,
+  "ar": 0.72,
+  "fill": 0.787
+ },
+ {
   "id": "11-22/bottom_hayeon",
   "src": "pieces/11-22/bottom_hayeon.webp",
   "part": "하의",
@@ -804,6 +830,19 @@ const PIECES = [
   "rot": 180,
   "ar": 1.033,
   "fill": 0.708
+ },
+ {
+  "id": "11-22/top_harin",
+  "src": "pieces/11-22/top_harin.webp",
+  "part": "상의",
+  "day": "11-22",
+  "person": "하린",
+  "tone": {
+   "L": 45
+  },
+  "rot": 0,
+  "ar": 0.677,
+  "fill": 0.672
  },
  {
   "id": "11-5/bottom_seobin",
