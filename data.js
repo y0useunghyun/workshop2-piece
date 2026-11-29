@@ -305,11 +305,11 @@ const PIECES = [
   "day": "11-14",
   "person": "서빈",
   "tone": {
-   "L": 22
+   "L": 23
   },
   "rot": 0,
   "ar": 1.485,
-  "fill": 0.502
+  "fill": 0.634
  },
  {
   "id": "11-14/top_seunghyun",
@@ -736,7 +736,7 @@ const PIECES = [
   "tone": {
    "L": 47
   },
-  "rot": 0,
+  "rot": 180,
   "ar": 1.103,
   "fill": 0.798
  },
@@ -931,7 +931,7 @@ const PIECES = [
   "tone": {
    "L": 32
   },
-  "rot": 0,
+  "rot": 180,
   "ar": 0.647,
   "fill": 0.78
  },
