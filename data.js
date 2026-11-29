@@ -481,6 +481,19 @@ const PIECES = [
   "fill": 0.72
  },
  {
+  "id": "11-17/item_harin",
+  "src": "pieces/11-17/item_harin.webp",
+  "part": "아이템",
+  "day": "11-17",
+  "person": "하린",
+  "tone": {
+   "L": 23
+  },
+  "rot": 0,
+  "ar": 0.696,
+  "fill": 0.574
+ },
+ {
   "id": "11-17/shoes_seobin",
   "src": "pieces/11-17/shoes_seobin.webp",
   "part": "신발",
@@ -505,19 +518,6 @@ const PIECES = [
   "rot": 0,
   "ar": 1.118,
   "fill": 0.753
- },
- {
-  "id": "11-17/item_harin",
-  "src": "pieces/11-17/item_harin.webp",
-  "part": "아이템",
-  "day": "11-17",
-  "person": "하린",
-  "tone": {
-   "L": 23
-  },
-  "rot": 0,
-  "ar": 0.696,
-  "fill": 0.574
  },
  {
   "id": "11-18/bottom_seobin",
@@ -843,6 +843,136 @@ const PIECES = [
   "rot": 0,
   "ar": 0.677,
   "fill": 0.672
+ },
+ {
+  "id": "11-23/bottom_seobin",
+  "src": "pieces/11-23/bottom_seobin.webp",
+  "part": "하의",
+  "day": "11-23",
+  "person": "서빈",
+  "tone": {
+   "L": 61
+  },
+  "rot": 0,
+  "ar": 0.618,
+  "fill": 0.698
+ },
+ {
+  "id": "11-23/hat_seunghyun",
+  "src": "pieces/11-23/hat_seunghyun.webp",
+  "part": "모자",
+  "day": "11-23",
+  "person": "승현",
+  "tone": {
+   "L": 53
+  },
+  "rot": 0,
+  "ar": 0.747,
+  "fill": 0.763
+ },
+ {
+  "id": "11-23/item_mulgyeol",
+  "src": "pieces/11-23/item_mulgyeol.webp",
+  "part": "아이템",
+  "day": "11-23",
+  "person": "물결",
+  "tone": {
+   "L": 17
+  },
+  "rot": 0,
+  "ar": 0.66,
+  "fill": 0.775
+ },
+ {
+  "id": "11-23/shoes_harin",
+  "src": "pieces/11-23/shoes_harin.webp",
+  "part": "신발",
+  "day": "11-23",
+  "person": "하린",
+  "tone": {
+   "L": 22
+  },
+  "rot": 180,
+  "ar": 1.37,
+  "fill": 0.557
+ },
+ {
+  "id": "11-23/top_hayeon",
+  "src": "pieces/11-23/top_hayeon.webp",
+  "part": "상의",
+  "day": "11-23",
+  "person": "하연",
+  "tone": {
+   "L": 41
+  },
+  "rot": 0,
+  "ar": 1.103,
+  "fill": 0.73
+ },
+ {
+  "id": "11-24/bottom_seunghyun",
+  "src": "pieces/11-24/bottom_seunghyun.webp",
+  "part": "하의",
+  "day": "11-24",
+  "person": "승현",
+  "tone": {
+   "L": 27
+  },
+  "rot": 0,
+  "ar": 0.491,
+  "fill": 0.825
+ },
+ {
+  "id": "11-24/hat_mulgyeol",
+  "src": "pieces/11-24/hat_mulgyeol.webp",
+  "part": "모자",
+  "day": "11-24",
+  "person": "물결",
+  "tone": {
+   "L": 32
+  },
+  "rot": 0,
+  "ar": 0.647,
+  "fill": 0.78
+ },
+ {
+  "id": "11-24/item_seobin",
+  "src": "pieces/11-24/item_seobin.webp",
+  "part": "아이템",
+  "day": "11-24",
+  "person": "서빈",
+  "tone": {
+   "L": 70
+  },
+  "rot": 0,
+  "ar": 2.286,
+  "fill": 0.237
+ },
+ {
+  "id": "11-24/shoes_harin",
+  "src": "pieces/11-24/shoes_harin.webp",
+  "part": "신발",
+  "day": "11-24",
+  "person": "하린",
+  "tone": {
+   "L": 15
+  },
+  "rot": 180,
+  "ar": 0.929,
+  "fill": 0.656
+ },
+ {
+  "id": "11-24/top_hayeon",
+  "src": "pieces/11-24/top_hayeon.webp",
+  "part": "상의",
+  "day": "11-24",
+  "person": "하연",
+  "tone": {
+   "L": 14
+  },
+  "rot": 0,
+  "ar": 0.828,
+  "fill": 0.678
  },
  {
   "id": "11-5/bottom_seobin",
