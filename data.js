@@ -970,7 +970,7 @@ const PIECES = [
   "tone": {
    "L": 14
   },
-  "rot": 0,
+  "rot": 180,
   "ar": 0.828,
   "fill": 0.678
  },
