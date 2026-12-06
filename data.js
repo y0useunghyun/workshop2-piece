@@ -1072,11 +1072,11 @@ const PIECES = [
   "day": "11-26",
   "person": "물결",
   "tone": {
-   "L": 59
+   "L": 58
   },
   "rot": 0,
-  "ar": 0.403,
-  "fill": 0.89
+  "ar": 0.4,
+  "fill": 0.913
  },
  {
   "id": "11-26/shoes_harin",
@@ -1103,19 +1103,6 @@ const PIECES = [
   "rot": 0,
   "ar": 1.129,
   "fill": 0.719
- },
- {
-  "id": "11-26/item_mulgyeol",
-  "src": "pieces/11-26/item_mulgyeol.webp",
-  "part": "아이템",
-  "day": "11-26",
-  "person": "물결",
-  "tone": {
-   "L": 58
-  },
-  "rot": 0,
-  "ar": 0.4,
-  "fill": 0.913
  },
  {
   "id": "11-27/bottom_seobin",
@@ -1280,11 +1267,11 @@ const PIECES = [
   "day": "11-29",
   "person": "하연",
   "tone": {
-   "L": 13
+   "L": 12
   },
   "rot": 0,
-  "ar": 0.299,
-  "fill": 0.652
+  "ar": 0.308,
+  "fill": 0.71
  },
  {
   "id": "11-29/shoes_mulgyeol",
@@ -1311,19 +1298,6 @@ const PIECES = [
   "rot": 0,
   "ar": 0.769,
   "fill": 0.667
- },
- {
-  "id": "11-29/item_hayeon",
-  "src": "pieces/11-29/item_hayeon.webp",
-  "part": "아이템",
-  "day": "11-29",
-  "person": "하연",
-  "tone": {
-   "L": 12
-  },
-  "rot": 0,
-  "ar": 0.308,
-  "fill": 0.71
  },
  {
   "id": "11-30/bottom_mulgyeol",
@@ -1766,19 +1740,6 @@ const PIECES = [
   "rot": 0,
   "ar": 1.073,
   "fill": 0.74
- },
- {
-  "id": "12-01/top_harin",
-  "src": "pieces/12-01/top_harin.webp",
-  "part": "상의",
-  "day": "12-01",
-  "person": "하린",
-  "tone": {
-   "L": 54
-  },
-  "rot": 0,
-  "ar": 0.779,
-  "fill": 0.73
  },
  {
   "id": "12-01/top_harin",
