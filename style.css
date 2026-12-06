@@ -94,8 +94,6 @@ dialog.about::backdrop { background: rgba(255, 255, 255, .7); }
 }
 .about .close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .about p { padding: 12px 28px 32px; font-size: 18px; line-height: 1.8; word-break: keep-all; }
-.about p.credit { padding-top: 0; margin-top: -20px; font-size: 16px; }
-.about p.credit a { color: var(--muted); }
 
 /* 룩북 바닥 (GAME·상세 창 공용) */
 .stage { position: relative; aspect-ratio: 3 / 4; container-type: size; }
@@ -154,4 +152,4 @@ dialog.about::backdrop { background: rgba(255, 255, 255, .7); }
 /* 옅게 깐 배경. 조작은 통과시킴 */
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; opacity: .1; pointer-events: none; }
 .cover-title span { color: var(--who); }
-.about p a:not(.credit a) { color: inherit; text-decoration: none; border-bottom: 2px dotted currentColor; }
+.about p a { color: inherit; text-decoration: none; border-bottom: 2px dotted currentColor; }
