@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIECE WORKSHOP</title>
+<script>
+      (function(d) {
+        var config = {
+          kitId: 'vie5vnf',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    </script>
+<link rel="stylesheet" href="style.css?v=12092150">
+<style>
+  body { height: auto; overflow: auto; }
+  .goods-title .maker { margin-left: .8em; letter-spacing: .02em; }
+  .goods-title { font-size: 21px; letter-spacing: .12em; color: var(--who, var(--ink)); }
+  .sheets { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 22px 64px; }
+  .book {
+    --ph: min(64dvh, 600px, calc((100vw - 64px - var(--gut)) / 2 * var(--ratio))); --pw: calc(var(--ph) / var(--ratio));
+    display: flex; perspective: 2400px; filter: drop-shadow(0 3px 6px rgba(40, 30, 20, .12));
+    transition: transform .8s ease-in-out;
+  }
+  .book.closed { transform: translateX(calc((var(--pw) + var(--gut)) / -2)); }
+  .book.closed-end { transform: translateX(calc((var(--pw) + var(--gut)) / 2)); }
+  @media (prefers-reduced-motion: reduce) { .book { transition: none; } }
+  .side { position: relative; height: var(--ph); width: var(--pw); transform-style: preserve-3d; }
+  .rings { width: var(--gut); height: var(--ph); position: relative; z-index: 3; background-size: 100% 18px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 6px, #2f2d2a 6px 10px, transparent 10px 18px); }
+  .strip { position: absolute; left: 0; right: 0; overflow: hidden; background: #fff; cursor: pointer; }
+  .strip img { position: absolute; left: 0; width: 100%; display: block; }
+  .leaf { position: absolute; left: 0; right: 0; z-index: 2; transform-style: preserve-3d; pointer-events: none; }
+  .leaf.to-left { transform-origin: calc(var(--gut) / -2) 50%; }
+  .leaf.to-right { transform-origin: calc(100% + var(--gut) / 2) 50%; }
+  .leaf > .strip { inset: 0; backface-visibility: hidden; }
+  .leaf > .strip + .strip { transform: rotateY(180deg); }
+  .sheets.look, .sheets.handy { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
+  .sheets.pin { gap: 64px; min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
+  .badge-wrap { perspective: 900px; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .08)); }
+  .badge {
+    position: relative; width: min(200px, 36vw); aspect-ratio: 1; transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)); cursor: grab; touch-action: none;
+  }
+  .badge:active { cursor: grabbing; }
+  .badge > i {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(rgba(0, 0, 0, var(--shade)), rgba(0, 0, 0, var(--shade))), var(--img) center / var(--size);
+    transform: translateZ(var(--z)) scale(var(--s));
+  }
+  .badge > .front::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%),
+                radial-gradient(circle, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .12) 100%);
+  }
+  .badge > .front, .badge > .back { backface-visibility: hidden; }
+  .badge > .back {
+    background: radial-gradient(circle at 40% 35%, #f4f4f4, #c4c4c4 55%, #8f8f8f 100%);
+    transform: translateZ(var(--z)) rotateY(180deg);
+  }
+  .back::before {
+    content: ""; position: absolute; left: 18%; right: 18%; top: 47%; height: 5px; border-radius: 3px;
+    background: linear-gradient(#bdbdbd, #6f6f6f); box-shadow: 0 2px 2px rgba(0, 0, 0, .25);
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html" aria-label="PIECE"><span aria-hidden="true" data-person="물결">P</span><span aria-hidden="true" data-person="서빈">I</span><span aria-hidden="true" data-person="승현">E</span><span aria-hidden="true" data-person="하린">C</span><span aria-hidden="true" data-person="하연">E</span></a>
+  <h1 class="goods-title"></h1>
+</header>
+<main class="sheets"></main>
+
+<script src="goods.js?v=12092150"></script>
+<script>
+  (() => {
+    const WHO = { handy: '하린', look: '물결', pin: '서빈' };
+    const slug = new URLSearchParams(location.search).get('b');
+    const item = window.GOODS[slug];
+    const title = document.querySelector('.goods-title');
+    const sheets = document.querySelector('.sheets');
+    if (!item) { location.replace('index.html'); return; }
+    document.title = `${item.title} — PIECE WORKSHOP`;
+    title.innerHTML = `${item.title}<span class="maker">${WHO[slug]}</span>`;
+    title.dataset.person = WHO[slug];
+    sheets.classList.add(slug);
+    if (slug === 'pin') { badges(item); return; }
+    const page = i => `goods/${slug}/${String(i + 1).padStart(2, '0')}.webp`;
+    book(slug === 'look'
+      ? { ratio: 2.284, rings: true, cuts: [0, .1871, .4205, .7866, 1] }
+      : { ratio: 1.667, rings: false, cuts: [0, 1] });
+
+    function book({ ratio, rings, cuts }) {
+      const last = item.pages / 2;
+      const L = d => d > 0 ? page(2 * d - 1) : null;
+      const R = d => d < last ? page(2 * d) : null;
+      const STRIPS = cuts.length - 1;
+      const all = [...Array(STRIPS).keys()];
+      const days = all.map(() => 0);
+      const busy = all.map(() => false);
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sheets.innerHTML = `<div class="book" style="--ratio:${ratio};--gut:${rings ? 22 : 0}px"><div class="side left"></div>${rings ? '<div class="rings" aria-hidden="true"></div>' : ''}<div class="side right"></div></div>`;
+      const el = sheets.firstChild;
+      const [left, right] = el.querySelectorAll('.side');
+      const fit = k => { const a = cuts[k], h = cuts[k + 1] - a; return `top:${-a / h * 100}%;height:${100 / h}%`; };
+      const crop = (url, k) => url ? `<img src="${url}" alt="" style="${fit(k)}">` : '';
+      const strip = k => `<div class="strip" style="top:${cuts[k] * 100}%;height:${(cuts[k + 1] - cuts[k]) * 100}%"><img alt="" style="${fit(k)}"></div>`;
+      left.innerHTML = right.innerHTML = all.map(strip).join('');
+      const set = (side, k, url) => {
+        const st = side.children[k];
+        st.style.visibility = url ? '' : 'hidden';
+        if (url) st.querySelector('img').src = url;
+      };
+      const frame = () => {
+        el.classList.toggle('closed', days.every(d => !L(d)));
+        el.classList.toggle('closed-end', days.every(d => !R(d)));
+      };
+      all.forEach(k => { set(left, k, L(0)); set(right, k, R(0)); });
+      frame();
+
+      const step = (d, dir) => {
+        const n = d + dir;
+        return n < 0 || n > last ? null : n;
+      };
+
+      const turn = (k, dir) => {
+        if (busy[k]) return;
+        const d = days[k], n = step(d, dir);
+        const current = dir > 0 ? R(d) : L(d);
+        if (n === null || !current) return;
+        busy[k] = true;
+        const from = dir > 0 ? right : left;
+        const leaf = document.createElement('div');
+        leaf.className = `leaf ${dir > 0 ? 'to-left' : 'to-right'}`;
+        leaf.style.top = from.children[k].style.top;
+        leaf.style.height = from.children[k].style.height;
+        leaf.innerHTML = `<div class="strip">${crop(current, k)}</div><div class="strip">${crop(dir > 0 ? L(n) : R(n), k)}</div>`;
+        from.append(leaf);
+        set(from, k, dir > 0 ? R(n) : L(n));
+        days[k] = n;
+        frame();
+        leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${dir > 0 ? -180 : 180}deg)` }],
+          { duration: still ? 0 : 700, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => {
+          set(dir > 0 ? left : right, k, dir > 0 ? L(n) : R(n));
+          leaf.remove();
+          busy[k] = false;
+        });
+      };
+
+      const pick = (side, dir) => e => {
+        const k = [...side.children].indexOf(e.target.closest('.strip'));
+        if (k < 0 || k >= STRIPS) return;
+        const cover = (days[k] === 0 && dir > 0) || (days[k] === 1 && dir < 0);
+        if (!cover) turn(k, dir);
+        else if (days.every(d => d === days[k])) all.forEach(j => turn(j, dir));
+      };
+      left.addEventListener('click', pick(left, -1));
+      right.addEventListener('click', pick(right, 1));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') all.forEach(k => turn(k, 1));
+        if (e.key === 'ArrowLeft') all.forEach(k => turn(k, -1));
+      });
+    }
+
+    function badges(item) {
+      const DEPTH = 16, SLICES = 18, FACE = 145, RIM_FROM = 138.6, RIM_TO = 101.7;
+      const layer = (cls, { z = 0, size = FACE, s = 1, shade = 0 } = {}) =>
+        `<i class="${cls}" style="--z:${z}px;--size:${size}%;--s:${s};--shade:${shade}"></i>`;
+      const edge = Array.from({ length: SLICES }, (_, k) => {
+        const t = (k + 1) / SLICES;
+        return layer('edge', {
+          z: -DEPTH * t,
+          size: RIM_FROM + (RIM_TO - RIM_FROM) * t,
+          s: 1 - .06 * t * t,
+          shade: .08 + .22 * t,
+        });
+      }).join('');
+      sheets.innerHTML = Array.from({ length: item.pages }, (_, i) => {
+        const n = String(i + 1).padStart(2, '0');
+        return `<div class="badge-wrap"><div class="badge" role="img" aria-label="${item.title} ${i + 1}" style="--img:url(goods/pin/${n}.webp);--rx:-14deg;--ry:${i ? -24 : 24}deg">${layer('front')}${edge}${layer('back', { z: -DEPTH, s: .94 })}</div></div>`;
+      }).join('');
+      sheets.querySelectorAll('.badge').forEach(spin);
+    }
+
+    function spin(badge) {
+      let rx = -14, ry = parseFloat(badge.style.getPropertyValue('--ry')), last = null;
+      badge.addEventListener('pointerdown', e => { last = e; badge.setPointerCapture(e.pointerId); });
+      badge.addEventListener('pointermove', e => {
+        if (!last) return;
+        ry += (e.clientX - last.clientX) * .6;
+        rx = Math.max(-80, Math.min(80, rx - (e.clientY - last.clientY) * .6));
+        last = e;
+        badge.style.setProperty('--rx', `${rx}deg`);
+        badge.style.setProperty('--ry', `${ry}deg`);
+      });
+      const stop = () => { last = null; };
+      badge.addEventListener('pointerup', stop);
+      badge.addEventListener('pointercancel', stop);
+    }
+  })();
+</script>
+</body>
+</html>

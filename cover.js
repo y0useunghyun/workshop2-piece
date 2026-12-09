@@ -1,4 +1,4 @@
-// 앞면: 꽉 찬 조각 바닥 위에 151번째 조각인 영수증. 다 끌 수 있고, 바코드를 눌러야 안으로 들어감
+// 앞면: 꽉 찬 조각 바닥 위에 151번째 조각인 영수증. 다 끌 수 있고, QR을 눌러야 안으로 들어감
 (() => {
   const SCALE_MIN = 1.7, SCALE_MAX = 2.4; // 옷 크기 배율: 새로고침마다 뽑음. 주소에 ?full=2 처럼 넣으면 고정
   const HIT_SIZE = 64, ALPHA_MIN = 128;   // 옷 모양 판별용 축소 크기·불투명 기준
@@ -20,19 +20,6 @@
     for (let x = W, up = true; x >= 0; x -= TEAR_STEP, up = !up) bottom.push(`${x}px ${H - (up ? TEAR_DEPTH : 0)}px`);
     paper.style.clipPath = `polygon(${[...top, ...bottom].join(',')})`;
   }
-
-  // 바코드: 막대 두께를 고정된 순서로 반복
-  const BAR_WIDTHS = [1.2, 0.6, 2.2, 0.6, 0.6, 1.6, 2.6, 0.6, 1.2, 0.6];
-  (function drawBarcode() {
-    const svg = receipt.querySelector('.enter svg');
-    let x = 0, i = 0, bars = '';
-    while (x < 100) {
-      const w = BAR_WIDTHS[i % BAR_WIDTHS.length];
-      if (i % 2 === 0) bars += `<rect x="${x}" width="${w}" height="20"/>`;
-      x += w; i++;
-    }
-    svg.innerHTML = bars;
-  })();
 
   function layout() {
     Floor.silhouettes(floor, options);
