@@ -14,7 +14,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12092150">
+<link rel="stylesheet" href="style.css?v=12092209">
 <style>
   body { height: auto; overflow: auto; }
   .goods-title .maker { margin-left: .8em; letter-spacing: .02em; }
@@ -38,6 +38,16 @@
   .leaf.to-right { transform-origin: calc(100% + var(--gut) / 2) 50%; }
   .leaf > .strip { inset: 0; backface-visibility: hidden; }
   .leaf > .strip + .strip { transform: rotateY(180deg); }
+  .sheets.look { position: relative; }
+  .sheets.look > .book { position: relative; }
+  .sheets.look > .book { touch-action: none; cursor: grab; }
+  .sheets.look > .book.dragging { cursor: grabbing; }
+  .item-piece { position: absolute; z-index: 5; touch-action: none; cursor: grab; }
+  .item-piece.dragging { cursor: grabbing; }
+  .sheets.look img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+  .item-piece, .item-piece img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+  .item-piece .book { --ph: min(18dvh, 170px); transition: none; }
+  .item-piece .book.closed, .item-piece .book.closed-end { transform: none; }
   .sheets.look, .sheets.handy { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .sheets.pin { gap: 64px; min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .badge-wrap { perspective: 900px; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .08)); }
@@ -74,7 +84,7 @@
 </header>
 <main class="sheets"></main>
 
-<script src="goods.js?v=12092150"></script>
+<script src="goods.js?v=12092209"></script>
 <script>
   (() => {
     const WHO = { handy: '하린', look: '물결', pin: '서빈' };
@@ -88,13 +98,53 @@
     title.dataset.person = WHO[slug];
     sheets.classList.add(slug);
     if (slug === 'pin') { badges(item); return; }
-    const page = i => `goods/${slug}/${String(i + 1).padStart(2, '0')}.webp`;
-    book(slug === 'look'
-      ? { ratio: 2.284, rings: true, cuts: [0, .1871, .4205, .7866, 1] }
-      : { ratio: 1.667, rings: false, cuts: [0, 1] });
+    const pageOf = name => i => `goods/${name}/${String(i + 1).padStart(2, '0')}.webp`;
+    sheets.innerHTML = '';
+    const main = book(sheets, slug === 'look'
+      ? { page: pageOf('look'), pages: item.pages, ratio: 2.284, rings: true, cuts: [0, .1871, .4205, .7866, 1], keys: true }
+      : { page: pageOf('handy'), pages: item.pages, ratio: 1.667, rings: false, cuts: [0, 1], keys: true });
+    if (slug === 'look') { itemPiece(main); drag(main); }
 
-    function book({ ratio, rings, cuts }) {
-      const last = item.pages / 2;
+    function itemPiece(beside) {
+      const GAP = 32;
+      const holder = document.createElement('div');
+      holder.className = 'item-piece';
+      holder.setAttribute('aria-label', 'ITEM');
+      sheets.append(holder);
+      book(holder, { page: pageOf('item'), pages: window.GOODS.item.pages, ratio: 1, rings: true, cuts: [0, 1] });
+      const left = Math.min(beside.offsetLeft + beside.offsetWidth + GAP, sheets.clientWidth - holder.offsetWidth - 8);
+      holder.style.left = `${left}px`;
+      holder.style.top = `${beside.offsetTop + beside.offsetHeight - holder.offsetHeight}px`;
+      drag(holder);
+    }
+
+    function drag(el, handle) {
+      const MOVE = 4;
+      let start = null, moved = false;
+      el.addEventListener('pointerdown', e => {
+        if (handle && !e.target.closest(handle)) return;
+        start = { x: e.clientX, y: e.clientY, left: parseFloat(el.style.left) || 0, top: parseFloat(el.style.top) || 0 };
+        moved = false;
+      });
+      el.addEventListener('pointermove', e => {
+        if (!start) return;
+        const dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!moved && Math.hypot(dx, dy) < MOVE) return;
+        if (!moved) el.setPointerCapture(e.pointerId);
+        moved = true;
+        el.classList.add('dragging');
+        el.style.left = `${start.left + dx}px`;
+        el.style.top = `${start.top + dy}px`;
+      });
+      const end = () => { start = null; el.classList.remove('dragging'); };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('click', e => { if (moved) e.stopPropagation(); }, true);
+      el.addEventListener('dragstart', e => e.preventDefault());
+    }
+
+    function book(root, { page, pages, ratio, rings, cuts, keys }) {
+      const last = pages / 2;
       const L = d => d > 0 ? page(2 * d - 1) : null;
       const R = d => d < last ? page(2 * d) : null;
       const STRIPS = cuts.length - 1;
@@ -102,8 +152,8 @@
       const days = all.map(() => 0);
       const busy = all.map(() => false);
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      sheets.innerHTML = `<div class="book" style="--ratio:${ratio};--gut:${rings ? 22 : 0}px"><div class="side left"></div>${rings ? '<div class="rings" aria-hidden="true"></div>' : ''}<div class="side right"></div></div>`;
-      const el = sheets.firstChild;
+      root.insertAdjacentHTML('beforeend', `<div class="book" style="--ratio:${ratio};--gut:${rings ? 22 : 0}px"><div class="side left"></div>${rings ? '<div class="rings" aria-hidden="true"></div>' : ''}<div class="side right"></div></div>`);
+      const el = root.lastElementChild;
       const [left, right] = el.querySelectorAll('.side');
       const fit = k => { const a = cuts[k], h = cuts[k + 1] - a; return `top:${-a / h * 100}%;height:${100 / h}%`; };
       const crop = (url, k) => url ? `<img src="${url}" alt="" style="${fit(k)}">` : '';
@@ -159,10 +209,11 @@
       };
       left.addEventListener('click', pick(left, -1));
       right.addEventListener('click', pick(right, 1));
-      document.addEventListener('keydown', e => {
+      if (keys) document.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight') all.forEach(k => turn(k, 1));
         if (e.key === 'ArrowLeft') all.forEach(k => turn(k, -1));
       });
+      return el;
     }
 
     function badges(item) {
