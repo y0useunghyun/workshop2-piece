@@ -14,7 +14,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12092209">
+<link rel="stylesheet" href="style.css?v=12101134">
 <style>
   body { height: auto; overflow: auto; }
   .goods-title .maker { margin-left: .8em; letter-spacing: .02em; }
@@ -48,7 +48,8 @@
   .item-piece, .item-piece img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
   .item-piece .book { --ph: min(18dvh, 170px); transition: none; }
   .item-piece .book.closed, .item-piece .book.closed-end { transform: none; }
-  .sheets.look, .sheets.handy { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
+  .poster { display: block; margin: 0 auto; height: min(calc(100dvh - 180px), 900px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(40, 30, 20, .12)); }
+  .sheets.look, .sheets.handy, .sheets.poster { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .sheets.pin { gap: 64px; min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .badge-wrap { perspective: 900px; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .08)); }
   .badge {
@@ -84,10 +85,10 @@
 </header>
 <main class="sheets"></main>
 
-<script src="goods.js?v=12092209"></script>
+<script src="goods.js?v=12101134"></script>
 <script>
   (() => {
-    const WHO = { handy: '하린', look: '물결', pin: '서빈' };
+    const WHO = { handy: '하린', look: '물결', pin: '서빈', poster: '서빈' };
     const slug = new URLSearchParams(location.search).get('b');
     const item = window.GOODS[slug];
     const title = document.querySelector('.goods-title');
@@ -98,6 +99,7 @@
     title.dataset.person = WHO[slug];
     sheets.classList.add(slug);
     if (slug === 'pin') { badges(item); return; }
+    if (slug === 'poster') { sheets.innerHTML = `<img class="poster" src="goods/poster/01.webp" alt="${item.title}">`; return; }
     const pageOf = name => i => `goods/${name}/${String(i + 1).padStart(2, '0')}.webp`;
     sheets.innerHTML = '';
     const main = book(sheets, slug === 'look'

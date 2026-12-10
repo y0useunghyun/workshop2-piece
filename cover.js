@@ -8,25 +8,11 @@
   const options = { scale: fixedScale || SCALE_MIN + Math.random() * (SCALE_MAX - SCALE_MIN), bleed: true };
 
   const receipt = floor.querySelector('.receipt');
-  const paper = receipt.querySelector('.paper');
-  const TEAR_STEP = 9;      // px, 찢긴 가장자리 간격
-  const TEAR_DEPTH = 7;     // px, 위쪽 찢긴 깊이
-
-  // 영수증 가장자리: 위는 불규칙하게 찢기고, 아래는 톱니
-  function tearPaper() {
-    const W = paper.offsetWidth, H = paper.offsetHeight;
-    const top = [], bottom = [];
-    for (let x = 0; x <= W; x += TEAR_STEP) top.push(`${x}px ${Math.random() * TEAR_DEPTH}px`);
-    for (let x = W, up = true; x >= 0; x -= TEAR_STEP, up = !up) bottom.push(`${x}px ${H - (up ? TEAR_DEPTH : 0)}px`);
-    paper.style.clipPath = `polygon(${[...top, ...bottom].join(',')})`;
-  }
-
   function layout() {
     Floor.silhouettes(floor, options);
     floor.append(receipt); // 바닥을 다시 깔면 영수증도 다시 올림
     receipt.style.left = `${floor.clientWidth / 2}px`;
     receipt.style.top = `${floor.clientHeight / 2}px`;
-    tearPaper();
   }
 
   // 옷 모양 판별: 이미지별 투명도 지도 (투명한 곳을 누르면 그 아래 조각이 잡히도록)
@@ -90,7 +76,6 @@
   receipt.style.zIndex = topZ;
   layout();
   // 종이 크기가 바뀔 때마다 다시 자름: 글꼴이 늦게 오거나, 창 높이(dvh)만 바뀌어 영수증 너비가 달라질 때
-  new ResizeObserver(tearPaper).observe(paper);
 
   // 음악: 부위마다 옷 하나를 뽑아 악기로 (브라우저 정책상 버튼을 눌러야 소리가 남)
   const PARTS = ['모자', '상의', '하의', '신발', '아이템'];
