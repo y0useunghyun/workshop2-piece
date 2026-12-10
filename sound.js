@@ -5,7 +5,7 @@
 //      베이스(하의)는 더 내리면 스피커에서 안 들려서: 어두우면 뭉툭, 밝으면 또렷 + 밝은 옷은 한 옥타브 위
 // 리듬은 고정. 크기 = 볼륨, 좌우 위치 = 패닝
 const Sound = (() => {
-  const BPM = 118;
+  const BPM = 128;
   const STEP = 60 / BPM / 4;   // 16분음표 길이(초)
   const LOOKAHEAD = 0.12;      // 초, 미리 예약하는 구간
   const TICK_MS = 25;
@@ -21,11 +21,11 @@ const Sound = (() => {
   const _ = null;
   // 16칸 고정 리듬
   const KICK = [0, 4, 8, 12];
-  const HAT = [2, 6, 10, 14];
-  const CHORD = [2, 6, 10, 14];
-  const BASS = [0, _, _, 0, _, _, 0, _, 0, _, _, 0, _, 12, _, _];              // 근음 기준 반음
-  const MELODY = [69, _, _, 72, _, _, 76, _, _, 74, _, _, 72, _, 67, _];       // A단조 펜타토닉
-  const DECAY = { 신발: 0.3, 하의: 0.22, 상의: 0.28, 아이템: 0.2 }; // 모자는 밝기 따라 (아래)
+  const HAT = [...Array(16).keys()];
+  const CHORD = [3, 10];
+  const BASS = [_, 0, 0, 12, _, 0, 0, 0, _, 0, 0, 12, _, 0, 7, 0];            // 근음 기준 반음
+  const MELODY = [69, _, 72, _, _, _, 69, _, 69, _, 72, _, _, _, 76, _];       // A단조 펜타토닉
+  const DECAY = { 신발: 0.3, 하의: 0.11, 상의: 0.16, 아이템: 0.14 }; // 모자는 밝기 따라 (아래)
   const LEVEL = { 신발: 0.9, 모자: 0.18, 하의: 0.5, 상의: 0.12, 아이템: 0.16 };
 
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -106,7 +106,7 @@ const Sound = (() => {
       const hp = ctx.createBiquadFilter();
       src.buffer = noise; hp.type = 'highpass'; hp.frequency.value = lerp(3000, 12000, v.bright);
       src.connect(hp).connect(out); src.start(s); src.stop(e);
-    }, lerp(0.14, 0.03, v.bright), accent ? 1 : 0.6), // 어두우면 길게 '츠-', 밝으면 짧게 '칫'
+    }, lerp(0.14, 0.03, v.bright) * (accent ? 2.5 : 1), accent ? 1 : 0.35), // 어두우면 길게 '츠-', 밝으면 짧게 '칫', 엇박은 열린 소리
     하의: (t, v, note) => voice('하의', t, (out, s, e) => {
       const o = ctx.createOscillator(), lp = ctx.createBiquadFilter();
       o.type = 'sawtooth'; o.frequency.value = midiHz(note);

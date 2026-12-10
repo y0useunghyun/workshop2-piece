@@ -14,7 +14,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12101141">
+<link rel="stylesheet" href="style.css?v=12101202">
 <style>
   /* 앞면: 원색 조각 바닥 + 그 위에 떨어진 151번째 조각, 영수증 */
   .cover { flex: 1; position: relative; overflow: hidden; }
@@ -23,27 +23,26 @@
   .receipt { cursor: default; }
   .receipt {
     /* 화면이 낮으면 넘치지 않게 높이 기준으로도 줄임. 안쪽 크기는 전부 em이라 함께 커짐 */
-    position: absolute; width: min(88vw, 440px, 37dvh); transform: translate(-50%, -50%) rotate(var(--r, -2deg));
+    position: absolute; width: min(88vw, 440px, 35dvh); transform: translate(-50%, -50%) rotate(var(--r, -2deg));
     filter: drop-shadow(0 8px 12px rgba(40, 30, 20, .3));
   }
-  .paper { padding: 1.45em 1.35em 1em; background: #fff; color: var(--ink); font-size: calc(min(88vw, 440px, 37dvh) * .053); line-height: 1.45; }
-  .cover-title { margin: 0; font-size: 4em; font-weight: 700; line-height: .9; letter-spacing: .04em; text-align: center; height: .68em; overflow: hidden; }
-  .brand { margin: .5em 0 0; text-align: center; letter-spacing: .32em; font-size: 1.11em; }
-  .rule { border: 0; border-top: 2px dotted var(--ink); margin: .55em 0; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; color: var(--who); font-weight: 700; font-size: 1.11em; }
+  .paper { padding: 2.1em 1.35em 1.4em; background: #fff; color: var(--ink); font-size: calc(min(88vw, 440px, 35dvh) * .053); line-height: 1.45; }
+  .cover-title { margin: 0; font-size: 3em; font-weight: 700; line-height: .9; letter-spacing: .04em; text-align: center; height: .68em; overflow: hidden; }
+  .brand { margin: .6em 0 0; text-align: center; font-size: .78em; }
+  .rule { border: 0; border-top: 2px dotted var(--ink); margin: .45em 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; color: var(--who); font-weight: 700; font-size: 1em; }
+  .total b { color: var(--who); font-weight: inherit; }
   .total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.22em; }
   .goods { margin: 0; padding: 0; list-style: none; font-size: 1em; letter-spacing: .08em; }
   .goods li[data-person] { display: flex; justify-content: space-between; color: var(--who); font-weight: 700; }
   .goods a { color: inherit; text-decoration: none; }
   .goods a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .stamp { display: flex; justify-content: space-between; font-size: .78em; }
-  .intro { margin: .9em 0 0; font-size: .78em; line-height: 1.5; word-break: keep-all; }
-  .meta { margin: 0; font-size: 1em; }
-  .meta a { color: inherit; text-decoration: none; border-bottom: 2px dotted currentColor; }
-  .enter { display: block; width: 7em; margin: .9em auto 0; color: inherit; text-decoration: none; text-align: center; font-size: .89em; letter-spacing: .04em; white-space: nowrap; }
-  .enter svg { margin-bottom: .35em; }
-  .enter svg { display: block; width: 100%; height: auto; }
-  .meta a:focus-visible, .enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .intro { margin: .7em 0; font-size: .95em; line-height: 1.5; word-break: keep-all; }
+  .intro a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .enter { display: block; width: fit-content; margin: .9em auto 0; color: inherit; text-decoration: none; text-align: center; font-size: .89em; letter-spacing: .04em; white-space: nowrap; }
+  .enter svg { display: block; width: 5.6em; height: auto; margin: 0 auto .35em; }
+  .intro a:focus-visible, .enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .cover-sound { position: fixed; z-index: 3; right: 22px; bottom: 16px; padding: 2px 8px; font-size: 19px; color: var(--ink); background: #fff; }
 </style>
 </head>
@@ -53,15 +52,15 @@
     <article class="receipt" aria-label="PIECE WORKSHOP 영수증">
       <div class="paper">
         <h1 class="cover-title" aria-label="PIECE"><span aria-hidden="true" data-person="물결">P</span><span aria-hidden="true" data-person="서빈">I</span><span aria-hidden="true" data-person="승현">E</span><span aria-hidden="true" data-person="하린">C</span><span aria-hidden="true" data-person="하연">E</span></h1>
-        <p class="brand">WORKSHOP</p>
-        <p class="intro">30일 동안 승현, 서빈, 물결, 하린, 하연 다섯 명이 매일 모자·상의·하의·신발·아이템 중 한 부위를 랜덤으로 배정받아 기록했습니다. 그렇게 모인 150개의 조각으로 다양한 시도를 해 봤습니다.</p>
+        <hr class="rule">
+        <p class="intro">30일 동안 승현, 서빈, 물결, 하린, 하연 다섯 명이<br>매일 모자·상의·하의·신발·아이템 중<br>한 부위를 랜덤으로 <a href="https://y0useunghyun.github.io/daily-outfit/" target="_blank" rel="noopener">배정받아</a> 기록했습니다.<br>그렇게 모인 150개의 조각으로 다양한 시도를 해 봤습니다.</p>
         <hr class="rule">
         <div class="stamp"><span>2026.11.05 00:00</span><span>No.001</span></div>
         <div class="stamp"><span>2026.12.04 23:59</span><span>No.150</span></div>
         <hr class="rule">
         <div class="row" data-person="물결"><span>물결</span><span>30</span></div><div class="row" data-person="서빈"><span>서빈</span><span>30</span></div><div class="row" data-person="승현"><span>승현</span><span>30</span></div><div class="row" data-person="하린"><span>하린</span><span>30</span></div><div class="row" data-person="하연"><span>하연</span><span>30</span></div>
         <hr class="rule">
-        <div class="total"><span>TOTAL</span><span>150 PIECES</span></div>
+        <div class="total"><span aria-label="TOTAL"><b aria-hidden="true" data-person="물결">T</b><b aria-hidden="true" data-person="서빈">O</b><b aria-hidden="true" data-person="승현">T</b><b aria-hidden="true" data-person="하린">A</b><b aria-hidden="true" data-person="하연">L</b></span><span>150 PIECES</span></div>
         <hr class="rule">
         <ul class="goods">
           <li data-person="물결"><a href="goods.html?b=look">LOOK BOOK</a><span>1</span></li>
@@ -72,17 +71,19 @@
           <li data-person="하연"><a href="#">STICKER BOOK</a><span>1</span></li>
         </ul>
         <hr class="rule">
-        <p class="meta">배정 <a href="https://y0useunghyun.github.io/daily-outfit/" target="_blank" rel="noopener">아웃핏 사이트</a></p>
+        <div class="total"><span aria-label="TOTAL"><b aria-hidden="true" data-person="물결">T</b><b aria-hidden="true" data-person="서빈">O</b><b aria-hidden="true" data-person="승현">T</b><b aria-hidden="true" data-person="하린">A</b><b aria-hidden="true" data-person="하연">L</b></span><span>7</span></div>
+        <hr class="rule">
         <a class="enter" href="home.html" aria-label="PIECE WORKSHOP 안으로 들어가기"><svg shape-rendering="crispEdges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#1b1a17" d="M0 0.5h7m7 0h1m3 0h1m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m1 0h6m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h3m1 0h2m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h1m7 0h1m-23 1h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m4 0h1m1 0h3m2 0h3m-30 1h1m6 0h1m4 0h2m2 0h3m1 0h2m4 0h4m-32 1h1m1 0h1m3 0h2m1 0h4m2 0h1m2 0h1m2 0h2m5 0h1m1 0h2m-32 1h2m1 0h2m2 0h1m6 0h3m2 0h2m1 0h3m2 0h6m-32 1h1m2 0h1m1 0h1m2 0h1m3 0h2m1 0h3m1 0h1m1 0h5m-27 1h1m1 0h1m4 0h1m1 0h3m1 0h2m1 0h2m2 0h2m1 0h1m1 0h3m2 0h3m-27 1h1m1 0h1m2 0h3m4 0h2m2 0h1m2 0h2m1 0h1m2 0h1m-31 1h3m1 0h1m3 0h2m4 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m-33 1h1m2 0h1m2 0h1m2 0h3m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1m-30 1h3m3 0h3m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m-33 1h3m2 0h2m1 0h2m1 0h1m1 0h4m2 0h1m3 0h1m1 0h3m1 0h2m1 0h1m-33 1h1m1 0h4m3 0h1m4 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h5m-33 1h2m1 0h4m1 0h5m1 0h3m3 0h2m2 0h1m2 0h3m1 0h1m-32 1h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h2m-29 1h1m2 0h4m3 0h7m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-32 1h1m2 0h2m13 0h1m3 0h1m1 0h2m2 0h5m-33 1h3m3 0h1m1 0h1m1 0h3m2 0h2m2 0h1m3 0h6m-21 1h2m4 0h3m1 0h3m2 0h2m3 0h1m1 0h3m-33 1h7m4 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m2 0h1m4 0h1m5 0h1m1 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h2m1 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h3m1 0h5m2 0h2m2 0h2m-33 1h1m5 0h1m2 0h1m3 0h4m1 0h3m2 0h1m1 0h6m-31 1h7m1 0h1m2 0h1m4 0h2m1 0h2m1 0h4m1 0h1m3 0h1"/></svg>행복한 하루 되세요!</a>
+        <p class="brand">시각디자인 워크숍</p>
       </div>
     </article>
   </div>
 </main>
 <button class="sound cover-sound" type="button" aria-pressed="false">SOUND OFF</button>
 
-<script src="data.js?v=12101141"></script>
-<script src="floor.js?v=12101141"></script>
-<script src="sound.js?v=12101141"></script>
-<script src="cover.js?v=12101141"></script>
+<script src="data.js?v=12101202"></script>
+<script src="floor.js?v=12101202"></script>
+<script src="sound.js?v=12101202"></script>
+<script src="cover.js?v=12101202"></script>
 </body>
 </html>

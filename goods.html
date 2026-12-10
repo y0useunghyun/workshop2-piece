@@ -14,7 +14,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12101141">
+<link rel="stylesheet" href="style.css?v=12101202">
 <style>
   body { height: auto; overflow: auto; }
   .goods-title .maker { margin-left: .8em; letter-spacing: .02em; }
@@ -48,9 +48,11 @@
   .sheets.look img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
   .item-piece, .item-piece img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
   .item-piece .book { --ph: min(18dvh, 170px); transition: none; }
+  .sheets.handy > .book { --ph: min(calc(100dvh - 130px), 860px, calc((100vw - 64px) / 2 * var(--ratio))); }
   .item-piece .book.closed, .item-piece .book.closed-end { transform: none; }
   .poster { display: block; margin: 0 auto; height: min(calc(100dvh - 180px), 900px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .07)); }
   .sheets.look, .sheets.handy, .sheets.poster { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
+  .sheets.handy { padding-bottom: 30px; }
   .sheets.pin { gap: 64px; min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .badge-wrap { perspective: 900px; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .08)); }
   .badge {
@@ -86,7 +88,7 @@
 </header>
 <main class="sheets"></main>
 
-<script src="goods.js?v=12101141"></script>
+<script src="goods.js?v=12101202"></script>
 <script>
   (() => {
     const WHO = { handy: '하린', look: '물결', pin: '서빈', poster: '서빈' };

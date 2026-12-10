@@ -124,13 +124,13 @@ dialog.about::backdrop { background: rgba(255, 255, 255, .7); }
 .detail .stage { width: min(100%, calc((100dvh - 300px) * .75)); min-width: 240px; overflow: hidden; }
 
 /* 로고: 1초 간격으로 한 글자씩 깜빡(5초) → 4초 동안 전부 켜둠 → 반복. 합계 9초 */
-.logo span, .cover-title span { animation: logo-blink 9s steps(1) infinite; }
-.logo span:nth-child(2), .cover-title span:nth-child(2) { animation-delay: 1s; }
-.logo span:nth-child(3), .cover-title span:nth-child(3) { animation-delay: 2s; }
-.logo span:nth-child(4), .cover-title span:nth-child(4) { animation-delay: 3s; }
-.logo span:nth-child(5), .cover-title span:nth-child(5) { animation-delay: 4s; }
+.logo span { animation: logo-blink 9s steps(1) infinite; }
+.logo span:nth-child(2) { animation-delay: 1s; }
+.logo span:nth-child(3) { animation-delay: 2s; }
+.logo span:nth-child(4) { animation-delay: 3s; }
+.logo span:nth-child(5) { animation-delay: 4s; }
 @keyframes logo-blink { 0% { opacity: 0; } 6.67% { opacity: 1; } } /* 꺼짐 0.6초 = 9초의 6.67% */
-@media (prefers-reduced-motion: reduce) { .logo span, .cover-title span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .logo span { animation: none; } }
 
 /* 사람별 색 (2026-11-19부터 부위 대신 사람에게 배정, 이름순 밤색→핑크) */
 [data-person="물결"] { --who: #8A4B2A; }
