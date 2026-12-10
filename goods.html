@@ -14,7 +14,7 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12101206">
+<link rel="stylesheet" href="style.css?v=12101221">
 <style>
   body { height: auto; overflow: auto; }
   .goods-title .maker { margin-left: .8em; letter-spacing: .02em; }
@@ -51,7 +51,9 @@
   .sheets.handy > .book { --ph: min(calc(100dvh - 130px), 860px, calc((100vw - 64px) / 2 * var(--ratio))); }
   .item-piece .book.closed, .item-piece .book.closed-end { transform: none; }
   .poster { display: block; margin: 0 auto; height: min(calc(100dvh - 180px), 900px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .07)); }
-  .sheets.look, .sheets.handy, .sheets.poster { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
+  .sheets.sticker { --h: min(calc((100dvh - 200px) / 2), 420px); flex-wrap: wrap; justify-content: center; align-content: center; gap: 22px; max-width: calc(var(--h) * .71 * 4 + 66px + 44px + 8px); margin: 0 auto; }
+  .sticker { height: var(--h); width: auto; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .07)); }
+  .sheets.look, .sheets.handy, .sheets.poster, .sheets.sticker { min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .sheets.handy { padding-bottom: 30px; }
   .sheets.pin { gap: 64px; min-height: calc(100dvh - 76px); align-items: center; padding: 0 22px 76px; }
   .badge-wrap { perspective: 900px; filter: drop-shadow(0 2px 3px rgba(40, 30, 20, .08)); }
@@ -88,10 +90,10 @@
 </header>
 <main class="sheets"></main>
 
-<script src="goods.js?v=12101206"></script>
+<script src="goods.js?v=12101221"></script>
 <script>
   (() => {
-    const WHO = { handy: '하린', look: '물결', pin: '서빈', poster: '서빈' };
+    const WHO = { handy: '하린', look: '물결', pin: '서빈', poster: '서빈', sticker: '하연' };
     const slug = new URLSearchParams(location.search).get('b');
     const item = window.GOODS[slug];
     const title = document.querySelector('.goods-title');
@@ -103,6 +105,7 @@
     sheets.classList.add(slug);
     if (slug === 'pin') { badges(item); return; }
     if (slug === 'poster') { sheets.innerHTML = `<img class="poster" src="goods/poster/01.webp" alt="${item.title}">`; return; }
+    if (slug === 'sticker') { sheets.innerHTML = Array.from({ length: item.pages }, (_, i) => `<img class="sticker" src="goods/sticker/${String(i + 1).padStart(2, '0')}.webp" alt="${item.title} ${i + 1}">`).join(''); return; }
     const pageOf = name => i => `goods/${name}/${String(i + 1).padStart(2, '0')}.webp`;
     sheets.innerHTML = '';
     const main = book(sheets, slug === 'look'
