@@ -51,7 +51,7 @@
     if (e.target.closest('a')) return; // 링크는 끌지 않고 그대로 눌림
     const el = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest('.receipt') ?? n)
       .find(n => n === receipt || (n.classList.contains('silhouette') && isOnShape(n, e.clientX, e.clientY)));
-    if (!el) return;
+    if (!el || el === receipt) return;
     e.preventDefault();
     floor.setPointerCapture(e.pointerId);
     el.style.zIndex = ++topZ;

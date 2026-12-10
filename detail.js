@@ -17,6 +17,7 @@
     const head = dialog.querySelector('.head');
     head.dataset.part = piece.part;
     if (piece.person) head.dataset.person = piece.person; else delete head.dataset.person;
+    if (piece.person) dialog.dataset.person = piece.person; else delete dialog.dataset.person;
     head.innerHTML = `<h1>${esc(title(piece))}</h1>`;
   }
 

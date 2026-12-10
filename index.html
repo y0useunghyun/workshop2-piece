@@ -14,25 +14,26 @@
         h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
       })(document);
     </script>
-<link rel="stylesheet" href="style.css?v=12101134">
+<link rel="stylesheet" href="style.css?v=12101141">
 <style>
   /* 앞면: 원색 조각 바닥 + 그 위에 떨어진 151번째 조각, 영수증 */
   .cover { flex: 1; position: relative; overflow: hidden; }
   .cover-floor { position: absolute; inset: 0; touch-action: none; cursor: grab; }
   .cover-floor.dragging { cursor: grabbing; }
+  .receipt { cursor: default; }
   .receipt {
     /* 화면이 낮으면 넘치지 않게 높이 기준으로도 줄임. 안쪽 크기는 전부 em이라 함께 커짐 */
     position: absolute; width: min(88vw, 440px, 37dvh); transform: translate(-50%, -50%) rotate(var(--r, -2deg));
     filter: drop-shadow(0 8px 12px rgba(40, 30, 20, .3));
   }
-  .paper { padding: 1.45em 1.35em 1.65em; background: #fff; color: var(--ink); font-size: calc(min(88vw, 440px, 37dvh) * .053); line-height: 1.45; }
+  .paper { padding: 1.45em 1.35em 1em; background: #fff; color: var(--ink); font-size: calc(min(88vw, 440px, 37dvh) * .053); line-height: 1.45; }
   .cover-title { margin: 0; font-size: 4em; font-weight: 700; line-height: .9; letter-spacing: .04em; text-align: center; height: .68em; overflow: hidden; }
   .brand { margin: .5em 0 0; text-align: center; letter-spacing: .32em; font-size: 1.11em; }
   .rule { border: 0; border-top: 2px dotted var(--ink); margin: .55em 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; color: var(--who); font-weight: 700; font-size: 1.11em; }
   .total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.22em; }
   .goods { margin: 0; padding: 0; list-style: none; font-size: 1em; letter-spacing: .08em; }
-  .goods li[data-person] { color: var(--who); font-weight: 700; }
+  .goods li[data-person] { display: flex; justify-content: space-between; color: var(--who); font-weight: 700; }
   .goods a { color: inherit; text-decoration: none; }
   .goods a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .stamp { display: flex; justify-content: space-between; font-size: .78em; }
@@ -63,12 +64,12 @@
         <div class="total"><span>TOTAL</span><span>150 PIECES</span></div>
         <hr class="rule">
         <ul class="goods">
-          <li data-person="물결"><a href="goods.html?b=look">LOOK BOOK</a></li>
-          <li data-person="서빈"><a href="goods.html?b=pin">PIN BUTTON</a></li>
-          <li data-person="서빈"><a href="goods.html?b=poster">POSTER</a></li>
-          <li data-person="승현"><a href="home.html">WEBSITE</a></li>
-          <li data-person="하린"><a href="goods.html?b=handy">HANDY BOOK</a></li>
-          <li data-person="하연"><a href="#">STICKER BOOK</a></li>
+          <li data-person="물결"><a href="goods.html?b=look">LOOK BOOK</a><span>1</span></li>
+          <li data-person="서빈"><a href="goods.html?b=pin">PIN BUTTON</a><span>2</span></li>
+          <li data-person="서빈"><a href="goods.html?b=poster">POSTER</a><span>1</span></li>
+          <li data-person="승현"><a href="home.html">WEBSITE</a><span>1</span></li>
+          <li data-person="하린"><a href="goods.html?b=handy">HANDY BOOK</a><span>1</span></li>
+          <li data-person="하연"><a href="#">STICKER BOOK</a><span>1</span></li>
         </ul>
         <hr class="rule">
         <p class="meta">배정 <a href="https://y0useunghyun.github.io/daily-outfit/" target="_blank" rel="noopener">아웃핏 사이트</a></p>
@@ -79,9 +80,9 @@
 </main>
 <button class="sound cover-sound" type="button" aria-pressed="false">SOUND OFF</button>
 
-<script src="data.js?v=12101134"></script>
-<script src="floor.js?v=12101134"></script>
-<script src="sound.js?v=12101134"></script>
-<script src="cover.js?v=12101134"></script>
+<script src="data.js?v=12101141"></script>
+<script src="floor.js?v=12101141"></script>
+<script src="sound.js?v=12101141"></script>
+<script src="cover.js?v=12101141"></script>
 </body>
 </html>
